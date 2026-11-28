@@ -28,6 +28,7 @@ public class ordenesdetrabajo implements Serializable, registros {
     private ArrayList<repuesto> repuestosusado;
     private estadoorden estado; 
     private double costoTotal;
+    private cliente cliente;
     //cambios
     private String observaciones = "";
     
@@ -98,6 +99,14 @@ public class ordenesdetrabajo implements Serializable, registros {
         contadorordenes = aContadorordenes;
     }
 
+    public cliente getCliente(){
+        return cliente;
+    }
+    
+    public void setCliente(cliente cliente){
+        this.cliente=cliente;
+    }
+    
     public String getNumeroorden() {
         return numeroorden;
     }

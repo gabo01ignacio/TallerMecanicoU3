@@ -173,6 +173,7 @@ private void administrarVehiculos(ArrayList<vehiculo> vistaVehiculos) {
         }
 
         ordenesdetrabajo nuevaorden = new ordenesdetrabajo(nuevovehiculo, mecanicoseleccionado, costotrabajo);
+        nuevaorden.setCliente(clienteseleccionado);
         ordenes.add(nuevaorden);
 
         return nuevaorden;

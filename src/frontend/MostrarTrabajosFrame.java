@@ -37,7 +37,7 @@ public class MostrarTrabajosFrame extends BaseFrame {
         panelscrolltabla.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));
         add(panelscrolltabla, BorderLayout.CENTER);
         //panel inferior con los botones de accion
-        JPanel panelsur = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 10));
+        JPanel panelsur = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 10));
         JButton botonactualizar = new JButton("actualizar tabla");
         
         botonactualizar.addActionListener(e -> CargarTabla());
