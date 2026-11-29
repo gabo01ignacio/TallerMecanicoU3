@@ -9,6 +9,7 @@ import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.*;
+import modelos.ordenesdetrabajo;
 import modelos.repuesto;
 import sistemas.menu;
 
@@ -37,8 +38,8 @@ public class TiendaRepuestosFrame extends BaseFrame {
         } else {
             //al no tener nada en datos.dat, se añaden elementos hardcodeados
             listaRepuestos = new ArrayList<>();
-            listaRepuestos.add(new repuesto("0", "pastillas de freno", 25000, 8));
-            listaRepuestos.add(new repuesto("1", "bateria 12V", 75000, 15));
+            listaRepuestos.add(new repuesto("0", "Pastillas de freno", 25000, 8));
+            listaRepuestos.add(new repuesto("1", "Bateria 12V", 75000, 15));
             listaRepuestos.add(new repuesto("2", "WD-40", 8000, 20));
         }
     }
@@ -47,18 +48,21 @@ public class TiendaRepuestosFrame extends BaseFrame {
     public void mostrar() {
         //se crea en base a un BorderLayout
         setLayout(new BorderLayout(10, 10));
+        getRootPane().setBorder(BorderFactory.createEmptyBorder(35, 20, 35, 20));
         
         //se agrega el titulo en el norte
-        JLabel labeltitulo = new JLabel("tienda de repuestos", SwingConstants.CENTER);
+        JLabel labeltitulo = new JLabel("Tienda de Repuestos", SwingConstants.CENTER);
         labeltitulo.setFont(Estilo.fuente_titulo);
         add(labeltitulo, BorderLayout.NORTH);
 
         //panel central (dividido en 2: repuestos a la izquierda, carro a la derecha)
         JPanel panelCentro = new JPanel(new GridLayout(1, 2, 15, 0));
+        panelCentro.setBorder(BorderFactory.createEmptyBorder(10, 50, 10, 50));
 
         //izquierda: repuestos
         JPanel panelIzquierdo = new JPanel(new BorderLayout(5, 5));
-        JLabel labelrepuestos = new JLabel("repuestos", SwingConstants.CENTER);
+        panelIzquierdo.setBorder(BorderFactory.createEmptyBorder(0,0,0,25));
+        JLabel labelrepuestos = new JLabel("Repuestos", SwingConstants.CENTER);
         labelrepuestos.setFont(Estilo.fuente_boton);
         panelIzquierdo.add(labelrepuestos, BorderLayout.NORTH);
 
@@ -73,11 +77,11 @@ public class TiendaRepuestosFrame extends BaseFrame {
 
         //botones de la izquierda
         JPanel panelBotonesIzquierda = new JPanel(new FlowLayout(FlowLayout.CENTER, 5, 5));
-        JButton botonagregar = new JButton("agregar al carro");
+        JButton botonagregar = new JButton("Agregar al Carro");
         botonagregar.setFont(Estilo.fuente_boton);
         botonagregar.addActionListener(e -> agregarAlCarro());
 
-        JButton botoncrearRepuesto = new JButton("crear repuesto");
+        JButton botoncrearRepuesto = new JButton("Crear Repuesto");
         botoncrearRepuesto.setFont(Estilo.fuente_boton);
         botoncrearRepuesto.addActionListener(e -> crearNuevoRepuesto());
 
@@ -87,7 +91,8 @@ public class TiendaRepuestosFrame extends BaseFrame {
 
 
         JPanel panelDerecho = new JPanel(new BorderLayout(5, 5));
-        JLabel labelCarro = new JLabel("carro", SwingConstants.CENTER);
+        panelDerecho.setBorder(BorderFactory.createEmptyBorder(0,0,0,25));
+        JLabel labelCarro = new JLabel("Carro", SwingConstants.CENTER);
         labelCarro.setFont(Estilo.fuente_boton);
         panelDerecho.add(labelCarro, BorderLayout.NORTH);
 
@@ -99,7 +104,7 @@ public class TiendaRepuestosFrame extends BaseFrame {
         JScrollPane scrollCarro = new JScrollPane(listCarro);
         panelDerecho.add(scrollCarro, BorderLayout.CENTER);
 
-        labeltotal = new JLabel("total: $0", SwingConstants.RIGHT);
+        labeltotal = new JLabel("Total: $0", SwingConstants.RIGHT);
         labeltotal.setFont(Estilo.fuente_boton);
         panelDerecho.add(labeltotal, BorderLayout.SOUTH);
 
@@ -111,14 +116,14 @@ public class TiendaRepuestosFrame extends BaseFrame {
         //panel sur botones volver y pagar venta
         JPanel panelSur = new JPanel(new FlowLayout(FlowLayout.CENTER));
 
-        JButton botonvolver = new JButton("volver");
+        JButton botonvolver = new JButton("Volver");
         botonvolver.setFont(Estilo.fuente_boton);
         botonvolver.addActionListener(e -> {
             dispose();
             new InicioVista(backend).mostrar();
         });
 
-        JButton botonpagar = new JButton("pagar venta");
+        JButton botonpagar = new JButton("Pagar Venta");
         botonpagar.addActionListener(e -> pagar());
 
         panelSur.add(botonvolver);
@@ -132,8 +137,8 @@ public class TiendaRepuestosFrame extends BaseFrame {
 
     private void actualizarListaRepuestosUI() {
         modelRepuestos.clear();
-        for (repuesto r : listaRepuestos) {
-            modelRepuestos.addElement("[" + r.getCodigo() + "] " + r.getNombre() + " - $" + (int)r.getPrecio() + " (stock: " + r.getStock() + ")");
+        for (repuesto repuesto: listaRepuestos) {
+            modelRepuestos.addElement("[" + repuesto.getCodigo() + "] " + repuesto.getNombre() + " - $" + (int)repuesto.getPrecio() + " (Stock: " + repuesto.getStock() + ")");
         }
     }
 
@@ -144,10 +149,10 @@ public class TiendaRepuestosFrame extends BaseFrame {
         JTextField textostock = new JTextField();
 
         Object[] formulario = {
-            "codigo:",textocodigo,"nombre:",textonombre,"precio:",textoprecio,"stock:",textostock
+            "codigo:",textocodigo,"nombre:",textonombre,"Precio:",textoprecio,"Stock:",textostock
         };
 
-        int opcion = JOptionPane.showConfirmDialog(this, formulario, "registrar nuevo repuesto", JOptionPane.OK_CANCEL_OPTION);
+        int opcion = JOptionPane.showConfirmDialog(this, formulario, "Registrar Nuevo Repuesto", JOptionPane.OK_CANCEL_OPTION);
         if (opcion == JOptionPane.OK_OPTION) {
             String codigo = textocodigo.getText().trim();
             String nombre = textonombre.getText().trim();
@@ -155,7 +160,7 @@ public class TiendaRepuestosFrame extends BaseFrame {
             String stockStr = textostock.getText().trim();
 
             if (codigo.isEmpty() || nombre.isEmpty() || precioStr.isEmpty() || stockStr.isEmpty()) {
-                JOptionPane.showMessageDialog(this, "debe llenar todos los campos", "error", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(this, "Debe llenar todos los campos", "Error", JOptionPane.ERROR_MESSAGE);
                 return;
             }
 
@@ -164,7 +169,7 @@ public class TiendaRepuestosFrame extends BaseFrame {
                 int stock = Integer.parseInt(stockStr);
 
                 if (precio <= 0 || stock < 0) {
-                    JOptionPane.showMessageDialog(this, "precio y stock deben ser valores positivos.", "error", JOptionPane.ERROR_MESSAGE);
+                    JOptionPane.showMessageDialog(this, "Precio y stock deben ser valores positivos", "Error", JOptionPane.ERROR_MESSAGE);
                     return;
                 }
                 
@@ -179,10 +184,10 @@ public class TiendaRepuestosFrame extends BaseFrame {
                 
                 //se actualiza la lista de repuestos
                 actualizarListaRepuestosUI();
-                JOptionPane.showMessageDialog(this, "repuesto creado exitosamente", "exito", JOptionPane.INFORMATION_MESSAGE);
+                JOptionPane.showMessageDialog(this, "Repuesto creado exitosamente", "Exito", JOptionPane.INFORMATION_MESSAGE);
 
             } catch (NumberFormatException ex) {
-                JOptionPane.showMessageDialog(this, "precio y stock deben ser numeros validos.", "error", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(this, "Precio y stock deben ser numeros validos", "Error", JOptionPane.ERROR_MESSAGE);
             }
         }
     }
@@ -192,22 +197,22 @@ public class TiendaRepuestosFrame extends BaseFrame {
         //si se intenta agregar algo al carro pero no se ha seleccionado nada
         int i = listRepuestos.getSelectedIndex();
         if (i < 0) {
-            JOptionPane.showMessageDialog(this, "seleccione un repuesto de la lista de la izquierda.", "aviso", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Seleccione un repuesto de la lista de la izquierda", "Aviso", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
         repuesto repuesto = listaRepuestos.get(i);
 
-        String cantidadString = JOptionPane.showInputDialog(this, "ingrese cantidad a comprar", "cantidad", JOptionPane.QUESTION_MESSAGE);
+        String cantidadString = JOptionPane.showInputDialog(this, "Ingrese cantidad a comprar", "Cantidad", JOptionPane.QUESTION_MESSAGE);
 
         try {
             int cantidad = Integer.parseInt(cantidadString.trim());
             if (cantidad <= 0) {
-                JOptionPane.showMessageDialog(this, "la cantidad debe ser mayor a 0", "error", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(this, "La cantidad debe ser mayor a 0", "error", JOptionPane.ERROR_MESSAGE);
                 return;
             }
             if (cantidad > repuesto.getStock()) {
-                JOptionPane.showMessageDialog(this, "el stock no es suficiente. stock disponible: " + repuesto.getStock(), "error", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(this, "El stock no es suficiente. stock disponible: " + repuesto.getStock(), "error", JOptionPane.ERROR_MESSAGE);
                 return;
             }
 
@@ -218,27 +223,54 @@ public class TiendaRepuestosFrame extends BaseFrame {
             
             modelCarro.addElement(repuesto.getNombre() + " x" + cantidad + " = $" + (int)subtotal);
             actualizarListaRepuestosUI();
-            labeltotal.setText("total: $" + (int)totalVenta);
+            labeltotal.setText("Total: $" + (int)totalVenta);
 
         } catch (NumberFormatException ex) {
-            JOptionPane.showMessageDialog(this, "ingrese un numero valido", "error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Ingrese un numero valido", "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
 
     private void pagar() {
         //si el carro está vacio
         if (modelCarro.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "el carro esta vacio", "aviso", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, "El carro esta vacio", "Aviso", JOptionPane.WARNING_MESSAGE);
             return;
         }
-
-        int r = JOptionPane.showConfirmDialog(this, "confirmar pago de $" + (int)totalVenta + "?", "confirmar", JOptionPane.YES_NO_OPTION);
-        if (r == JOptionPane.YES_OPTION) {
-            JOptionPane.showMessageDialog(this, "venta realizada correctamente\ncosto total: $" + (int)totalVenta, "", JOptionPane.INFORMATION_MESSAGE);
-
+        int confirmacionPago = JOptionPane.showConfirmDialog(this, "Confirmar pago", "Confirmar Pago", JOptionPane.YES_NO_OPTION);
+        if (confirmacionPago==JOptionPane.NO_OPTION) {
+        return;
+    }
+        //segundo mensaje, se pregunta si se quiere asignar el costo a una orden de trabajo
+        int respAsignar = JOptionPane.showConfirmDialog(this,"¿Asignar la compra a una orden de trabajo?","Asignar a Trabajo",JOptionPane.YES_NO_OPTION);
+        
+        //si se elige asignar a una orden, se muestra un combobox con todas las ordenes
+        if (respAsignar == JOptionPane.YES_OPTION) {
+             JComboBox<String> cbOrdenes = new JComboBox<>();
+             //al combobox se le añaden todas las ordenes de trabajo
+            for (ordenesdetrabajo orden : backend.getOrdenes()) {
+                cbOrdenes.addItem(orden.getNumeroorden() + " - " + orden.getVehiculo().getPatente() + " (" + orden.getVehiculo().getMarca() + ")");
+            }
+            
+            int seleccionOrden = JOptionPane.showConfirmDialog(this,cbOrdenes,"Seleccione el trabajo",JOptionPane.OK_CANCEL_OPTION);
+            
+            if (seleccionOrden == JOptionPane.OK_OPTION) {
+                int ordenIdx = cbOrdenes.getSelectedIndex();
+                ordenesdetrabajo ordenSeleccionada = backend.getOrdenes().get(ordenIdx);
+                //se envian los repuestos del carro hacia la orden de trabajo
+                for (repuesto repuesto: listaRepuestos) {
+                    ordenSeleccionada.getRepuestosusado().add(repuesto);
+                }
+                //se calcula el costo total
+                ordenSeleccionada.calcularCostoTotal();
+                //se guardan los cambios en datos.dat
+                backend.guardar();
+            }
+        }
+        // Venta directa regular (sin asignar a trabajo)
+            backend.guardar();
+            // se limpia el carro
             modelCarro.clear();
             totalVenta = 0.0;
-            labeltotal.setText("total: $0");
-        }
+            labeltotal.setText("Total: $0");
     }
 }

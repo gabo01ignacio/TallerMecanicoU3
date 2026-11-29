@@ -21,7 +21,7 @@ public class InicioVista extends BaseFrame {
         contenedorFilasBotones.setBorder(new EmptyBorder(200, 20, 200, 20)); //solución parche, centra verticalmente las filas de los botones
         
         //titulo
-        JLabel lblTitulo = new JLabel("Taller Mecánicoooo", SwingConstants.CENTER);
+        JLabel lblTitulo = new JLabel("Taller Mecánico", SwingConstants.CENTER);
         lblTitulo.setBorder(BorderFactory.createEmptyBorder(20, 10, 10, 10));
         add(lblTitulo, BorderLayout.NORTH);
 
@@ -93,7 +93,7 @@ public class InicioVista extends BaseFrame {
         btnBusqueda.addActionListener(e -> JOptionPane.showMessageDialog(this, "aa"));
 
         btnSalir.addActionListener(e -> {
-            int r = JOptionPane.showConfirmDialog(this, "¿guardar y salir?", "confirmar", JOptionPane.YES_NO_OPTION);
+            int r = JOptionPane.showConfirmDialog(this, "¿Guardar y Salir?", "Confirmar", JOptionPane.YES_NO_OPTION);
             if (r == JOptionPane.YES_OPTION) {
                 backend.guardar();
                 System.exit(0);

@@ -7,40 +7,41 @@ import modelos.mecanico;
 import modelos.ordenesdetrabajo;
 import sistemas.menu;
 import vehiculo.*;
+import modelos.cliente;
 
 public class CrearTrabajoFrame extends BaseFrame {
 
     private JRadioButton rbAuto, rbMoto, rbCamioneta;
     private JTextField txtPatente, txtMarca, txtModelo, txtAnio, txtExtra;
-    private JTextField txtRut, txtNombre, txtTelefono, txtCosto;
+    private JTextField txtRut, txtCosto; //, txtNombre, txtTelefono, 
     private JComboBox<tipovehiculo> cbMotor;
     private JComboBox<String> cbMecanico;
     private JLabel lblExtra;
     private JTextField txtObservaciones;
     public CrearTrabajoFrame(menu backend) {
-        super("crear trabajo", backend);
-        setSize(520, 620);
+        super("Crear Trabajo", backend);
+        setSize(820, 920);
     }
 
     @Override
     public void mostrar() {
         setLayout(new BorderLayout(10, 10));
-
+        getRootPane().setBorder(BorderFactory.createEmptyBorder(40, 60, 40, 60));
       
-        JLabel lblTitulo = new JLabel("registrar vehiculo y trabajo", SwingConstants.CENTER);
-        lblTitulo.setFont(Estilo.fuente_normal);
+        JLabel lblTitulo = new JLabel("Registrar Vehiculo y Trabajo", SwingConstants.CENTER);
+        lblTitulo.setFont(Estilo.fuente_titulo);
         add(lblTitulo, BorderLayout.NORTH);
 
-        JPanel panel = new JPanel(new GridLayout(13, 2, 8, 8));
+        JPanel panel = new JPanel(new GridLayout(11, 2, 8, 8));
         panel.setBackground(Estilo.color_fondo);
         panel.setBorder(BorderFactory.createEmptyBorder(10, 30, 10, 30));
 
         //  tipo vehiiculo
         JPanel panelTipo = new JPanel(new FlowLayout(FlowLayout.LEFT, 5, 0));
         panelTipo.setBackground(Estilo.color_fondo);
-        rbAuto = new JRadioButton("auto", true);
-        rbMoto = new JRadioButton("moto");
-        rbCamioneta = new JRadioButton("camioneta");
+        rbAuto = new JRadioButton("Auto", true);
+        rbMoto = new JRadioButton("Moto");
+        rbCamioneta = new JRadioButton("Camioneta");
         ButtonGroup grupo = new ButtonGroup();
         grupo.add(rbAuto);
         grupo.add(rbMoto);
@@ -49,66 +50,66 @@ public class CrearTrabajoFrame extends BaseFrame {
         panelTipo.add(rbMoto);
         panelTipo.add(rbCamioneta);
 
-        rbAuto.addActionListener(e -> lblExtra.setText("cantidad de puertas:"));
-        rbMoto.addActionListener(e -> lblExtra.setText("cilindrada (cc):"));
-        rbCamioneta.addActionListener(e -> lblExtra.setText("capacidad carga (kg):"));
+        rbAuto.addActionListener(e -> lblExtra.setText("Cantidad de puertas:"));
+        rbMoto.addActionListener(e -> lblExtra.setText("Cilindrada (cc):"));
+        rbCamioneta.addActionListener(e -> lblExtra.setText("Capacidad carga (kg):"));
 
         txtPatente = new JTextField();
         txtMarca = new JTextField();
         txtModelo = new JTextField();
         cbMotor = new JComboBox<>(tipovehiculo.values());
         txtAnio = new JTextField();
-        lblExtra = new JLabel("cantidad de puertas:");
+        lblExtra = new JLabel("Cantidad de Puertas:");
         txtExtra = new JTextField();
         txtRut = new JTextField();
-        txtNombre = new JTextField();
-        txtTelefono = new JTextField();
+        //txtNombre = new JTextField();
+        //txtTelefono = new JTextField();
         cbMecanico = new JComboBox<>();
         for (mecanico m : backend.getMecanicos()) {
             cbMecanico.addItem(m.getNombre() + " (" + m.getCargo() + ")");
         }
-        txtCosto = new JTextField();
+        //txtCosto = new JTextField();
 
-        panel.add(new JLabel("tipo:"));         
+        panel.add(new JLabel("Tipo:"));         
         panel.add(panelTipo);
-        panel.add(new JLabel("patente:"));      
+        panel.add(new JLabel("Patente:"));      
         panel.add(txtPatente);
-        panel.add(new JLabel("marca:"));        
+        panel.add(new JLabel("Marca:"));        
         panel.add(txtMarca);
-        panel.add(new JLabel("modelo:"));       
+        panel.add(new JLabel("Modelo:"));       
         panel.add(txtModelo);
-        panel.add(new JLabel("tipo de motor:"));
+        panel.add(new JLabel("Tipo de Motor:"));
         panel.add(cbMotor);
-        panel.add(new JLabel("anio:"));          
+        panel.add(new JLabel("Anio:"));          
         panel.add(txtAnio);
         panel.add(lblExtra);                    
         panel.add(txtExtra);
-        panel.add(new JLabel("rut cliente:"));  
+        panel.add(new JLabel("Rut Cliente:"));  
         panel.add(txtRut);
-        panel.add(new JLabel("nombre cliente:"));
-        panel.add(txtNombre);
-        panel.add(new JLabel("telefono:"));     
-        panel.add(txtTelefono);
-        panel.add(new JLabel("trabajador:"));   
-        panel.add(cbMecanico);
-        panel.add(new JLabel("costo trabajo:"));
-        panel.add(txtCosto);
+        //panel.add(new JLabel("Nombre Cliente:"));
+        //panel.add(txtNombre);
+        //panel.add(new JLabel("Telefono:"));     
+        //panel.add(txtTelefono);
+        //panel.add(new JLabel("Trabajador:"));   
+        //panel.add(cbMecanico);
+        //panel.add(new JLabel("Costo Trabajo:"));
+        //panel.add(txtCosto);
         txtObservaciones = new JTextField();
-        panel.add(new JLabel("observaciones:")); panel.add(txtObservaciones);
+        panel.add(new JLabel("Observaciones:")); panel.add(txtObservaciones);
         add(panel, BorderLayout.CENTER);
 
         // mas botones
         JPanel panelSur = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         panelSur.setBackground(Estilo.color_fondo);
 
-        JButton btnVolver = new JButton("volver");
+        JButton btnVolver = new JButton("Volver");
         btnVolver.setFont(Estilo.fuente_boton);
         btnVolver.addActionListener(e -> {
             dispose();
             new InicioVista(backend).mostrar();
         });
 
-        JButton btnRegistrar = new JButton("registrar");
+        JButton btnRegistrar = new JButton("Registrar");
         btnRegistrar.setBackground(Estilo.color_principal);
         btnRegistrar.setForeground(Color.WHITE);
         btnRegistrar.setFont(Estilo.fuente_boton);
@@ -128,19 +129,51 @@ public class CrearTrabajoFrame extends BaseFrame {
         String marca = txtMarca.getText().trim();
         String modelo = txtModelo.getText().trim();
         String rut = txtRut.getText().trim();
-        String nombre = txtNombre.getText().trim();
-        String telefono = txtTelefono.getText().trim();
+        //String nombre = txtNombre.getText().trim();
+        //String telefono = txtTelefono.getText().trim();
 
-        if (patente.isEmpty() || marca.isEmpty() || modelo.isEmpty() || rut.isEmpty() || nombre.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "complete los campos vacíos.", "Error", JOptionPane.ERROR_MESSAGE);
+        if (patente.isEmpty() || marca.isEmpty() || modelo.isEmpty() || rut.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Complete los campos vacíos", "Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
         if (backend.getMecanicos().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "no hay trabajadores registrados", "Aviso", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, "No hay trabajadores registrados", "Aviso", JOptionPane.WARNING_MESSAGE);
             return;
         }
+        
+        cliente clienteencontrado = null;
+        
+        if (backend != null && backend.getClientes() != null) {
+            clienteencontrado = backend.getClientes().get(rut);
+        }
 
-        int r = JOptionPane.showConfirmDialog(this, "registrar trabajo para " + patente + "?", "confirmar", JOptionPane.YES_NO_OPTION);
+        String nombre;
+        String telefono;
+
+        if (clienteencontrado != null) {
+            nombre = clienteencontrado.getNombre();
+            telefono = clienteencontrado.getTelefono();
+        } else {
+            JTextField txtNuevoNombre = new JTextField();
+            JTextField txtNuevoTelefono = new JTextField();
+            Object[] formCliente = {
+                "Cliente nuevo detectado. Ingrese sus datos:",
+                "Nombre:", txtNuevoNombre,
+                "Telefono:", txtNuevoTelefono
+            };
+            int opc = JOptionPane.showConfirmDialog(this, formCliente, "Registrar Nuevo Cliente", JOptionPane.OK_CANCEL_OPTION);
+            if (opc != JOptionPane.OK_OPTION) return;
+
+            nombre = txtNuevoNombre.getText().trim();
+            telefono = txtNuevoTelefono.getText().trim();
+
+            if (nombre.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Debe ingresar el nombre del cliente.", "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+        }
+
+        int r = JOptionPane.showConfirmDialog(this, "Registrar trabajo para " + patente + "?", "Confirmar", JOptionPane.YES_NO_OPTION);
         if (r != JOptionPane.YES_OPTION) return;
 
         try {
@@ -168,9 +201,9 @@ public class CrearTrabajoFrame extends BaseFrame {
                 "\nTrabajador: " + mec.getNombre());
 
         } catch (NumberFormatException ex) {
-            JOptionPane.showMessageDialog(this, "anio, dato extra y costo deben ser números.", "error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Anio, dato extra y costo deben ser números", "Error", JOptionPane.ERROR_MESSAGE);
         } catch (PatenteDupliException | AnioInvalidoException ex) {
-            JOptionPane.showMessageDialog(this, "error al registrar: " + ex.getMessage(), "error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Error al registrar: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
 }

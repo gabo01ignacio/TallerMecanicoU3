@@ -26,7 +26,7 @@ public class ConsultasFrame extends BaseFrame {
     private JLabel labelmontototal;
 
     public ConsultasFrame(menu backend) {
-        super("consultas de clientes", backend);
+        super("Consultas de Clientes", backend);
         setSize(650, 520);
     }
 
@@ -34,7 +34,8 @@ public class ConsultasFrame extends BaseFrame {
     public void mostrar() {
         setLayout(new BorderLayout(10, 10));
         //norte: titulo de la ventana
-        JLabel labeltitulo = new JLabel("consulta de clientes", SwingConstants.CENTER);
+        JLabel labeltitulo = new JLabel("Consulta de Clientes", SwingConstants.CENTER);
+        labeltitulo.setFont(Estilo.fuente_titulo);
         labeltitulo.setBorder(BorderFactory.createEmptyBorder(15, 10, 5, 10));
         add(labeltitulo, BorderLayout.NORTH);
 
@@ -44,12 +45,12 @@ public class ConsultasFrame extends BaseFrame {
 
         //panel de busqueda por rut
         JPanel panelbusqueda = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 5));
-        panelbusqueda.add(new JLabel("ingrese rut del cliente:"));
+        panelbusqueda.add(new JLabel("Ingrese Rut del Cliente:"));
 
         campotextorut = new JTextField(15);
         panelbusqueda.add(campotextorut);
 
-        JButton botonbuscar = new JButton("buscar");
+        JButton botonbuscar = new JButton("Buscar");
         botonbuscar.addActionListener(e -> buscarcliente());
         panelbusqueda.add(botonbuscar);
 
@@ -60,18 +61,18 @@ public class ConsultasFrame extends BaseFrame {
 
         //seccion informacion del cliente
         JPanel panelinformacioncompleto = new JPanel(new BorderLayout(5, 5));
-        JLabel labeltituloinformacion = new JLabel("informacion del cliente");
+        JLabel labeltituloinformacion = new JLabel("Informacion del Cliente");
         panelinformacioncompleto.add(labeltituloinformacion, BorderLayout.NORTH);
 
         JPanel panelinformacioncliente = new JPanel(new GridLayout(3, 1, 5, 5));
 
-        labelrutvalor = new JLabel("rut:");
+        labelrutvalor = new JLabel("Rut:");
         panelinformacioncliente.add(labelrutvalor);
 
-        labelnombrevalor = new JLabel("nombre:");
+        labelnombrevalor = new JLabel("Nombre:");
         panelinformacioncliente.add(labelnombrevalor);
 
-        labeltelefonovalor = new JLabel("telefono:");
+        labeltelefonovalor = new JLabel("Telefono:");
         panelinformacioncliente.add(labeltelefonovalor);
 
         panelinformacioncompleto.add(panelinformacioncliente, BorderLayout.CENTER);
@@ -80,7 +81,7 @@ public class ConsultasFrame extends BaseFrame {
         //seccion historial de ordenes y vehiculos
         JPanel panelhistorialcompleto = new JPanel(new BorderLayout(5, 5));
 
-        JLabel labeltitulohistorial = new JLabel("historial de ordenes y vehiculos");
+        JLabel labeltitulohistorial = new JLabel("Historial de Ordenes y Vehiculos");
         panelhistorialcompleto.add(labeltitulohistorial, BorderLayout.NORTH);
 
         //se crea el area de texto del historial
@@ -94,7 +95,7 @@ public class ConsultasFrame extends BaseFrame {
         paneldetalles.add(panelhistorialcompleto, BorderLayout.CENTER);
 
         //monto total acumulado
-        labelmontototal = new JLabel("monto total gastado: $0", SwingConstants.RIGHT);
+        labelmontototal = new JLabel("Monto Total Gastado: $0", SwingConstants.RIGHT);
         labelmontototal.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
         paneldetalles.add(labelmontototal, BorderLayout.SOUTH);
 
@@ -102,7 +103,7 @@ public class ConsultasFrame extends BaseFrame {
         add(panelcentro, BorderLayout.CENTER);
 
         // boton pdf tarea 3
-        JButton botonpdf = new JButton("exportar pdf");
+        JButton botonpdf = new JButton("Exportar PDF");
         botonpdf.setBackground(Estilo.color_principal);
         botonpdf.setForeground(Color.WHITE);
         botonpdf.setFont(Estilo.fuente_boton);
@@ -111,7 +112,7 @@ public class ConsultasFrame extends BaseFrame {
 
         //sur: boton volver
         JPanel panelsur = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-        JButton botonvolver = new JButton("volver");
+        JButton botonvolver = new JButton("Volver");
         botonvolver.addActionListener(e -> {
             dispose();
             new InicioVista(backend).mostrar();
@@ -127,7 +128,7 @@ public class ConsultasFrame extends BaseFrame {
     private void buscarcliente() {
         String rutbuscado = campotextorut.getText().trim();
         if (rutbuscado.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "ingrese un rut para buscar", "aviso", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Ingrese un rut para buscar", "Aviso", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
@@ -139,9 +140,9 @@ public class ConsultasFrame extends BaseFrame {
         
         //si el cliente existe
         if (clienteencontrado != null) {
-            labelrutvalor.setText("rut: " + clienteencontrado.getRut());
-            labelnombrevalor.setText("nombre: " + clienteencontrado.getNombre());
-            labeltelefonovalor.setText("telefono: " + clienteencontrado.getTelefono());
+            labelrutvalor.setText("Rut: " + clienteencontrado.getRut());
+            labelnombrevalor.setText("Nombre: " + clienteencontrado.getNombre());
+            labeltelefonovalor.setText("Telefono: " + clienteencontrado.getTelefono());
             areatextohistorial.setText("");
             double montototalacumulado = 0.0;
             boolean tieneordenes = false;
@@ -158,18 +159,18 @@ public class ConsultasFrame extends BaseFrame {
             }
             //si no existen ordenes
             if (!tieneordenes) {
-                areatextohistorial.setText("el cliente no registra ordenes de trabajo");
+                areatextohistorial.setText("El cliente no registra ordenes de trabajo");
             }
-            labelmontototal.setText("monto total gastado: $" + (int) montototalacumulado);
+            labelmontototal.setText("Monto Total Gastado: $" + (int) montototalacumulado);
         }
         //si el cliente no existe
         else {
-            labelrutvalor.setText("rut:");
-            labelnombrevalor.setText("nombre:");
-            labeltelefonovalor.setText("telefono:");
+            labelrutvalor.setText("Rut:");
+            labelnombrevalor.setText("Nombre:");
+            labeltelefonovalor.setText("Telefono:");
             areatextohistorial.setText("");
-            labelmontototal.setText("monto total gastado: $0");
-            JOptionPane.showMessageDialog(this, "no se encontro el cliente con el rut indicado", "aviso", JOptionPane.INFORMATION_MESSAGE);
+            labelmontototal.setText("Monto total gastado: $0");
+            JOptionPane.showMessageDialog(this, "No se encontro el cliente con el rut indicado", "Aviso", JOptionPane.INFORMATION_MESSAGE);
         }
     }
 
@@ -182,13 +183,13 @@ public class ConsultasFrame extends BaseFrame {
 
         try {
             Document doc = new Document();
-            PdfWriter.getInstance(doc, new FileOutputStream("cliente_" + rut + ".pdf"));
+            PdfWriter.getInstance(doc, new FileOutputStream("Cliente_" + rut + ".pdf"));
             doc.open();
             Paragraph parrafo = new Paragraph("Taller Mecanico");
             parrafo.setAlignment(parrafo.ALIGN_CENTER);
             doc.add(parrafo);
             doc.add(new Paragraph("  "));
-            doc.add(new Paragraph(labelrutvalor.getText(),new Font("Helvetica", 18,"", new Color(0,0, 255))));
+            doc.add(new Paragraph(labelrutvalor.getText()));
             doc.add(new Paragraph(labelnombrevalor.getText()));
             doc.add(new Paragraph(labeltelefonovalor.getText()));
             doc.add(new Paragraph("  "));
