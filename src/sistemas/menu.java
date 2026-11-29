@@ -23,7 +23,7 @@ public class menu {
     private HashMap<String, cliente> clientes = new HashMap<>();
     private ArrayList<mecanico> mecanicos = new ArrayList<>();
     private ArrayList<repuesto> repuestos = new ArrayList<>();
-    private ArrayList<ordenesdetrabajo> ordenes = new ArrayList<>();
+    public ArrayList<ordenesdetrabajo> ordenes = new ArrayList<>();
     private double totalVentas = 0.0;
     
     // [REQUISITO: Scanner]
@@ -255,11 +255,14 @@ private void administrarVehiculos(ArrayList<vehiculo> vistaVehiculos) {
         }
         return null;
     }
+    
     public cliente consultarCliente(String rut) {
         return clientes.get(rut.trim());
     }
-/*    
-    private void reporte() {
+   
+    
+    //se cambia por un String para recibirse en ReporteVentasFrame
+    public String reporte() {
     double recTrabajos = 0.0;
     int pendiente = 0, reparacion = 0, finalizado = 0, cancelado = 0;
 
@@ -271,20 +274,18 @@ private void administrarVehiculos(ArrayList<vehiculo> vistaVehiculos) {
         else if (orden.getEstado() == estadoorden.CANCELADO) cancelado++;
     }
 
-    System.out.println("");
-    System.out.println("====== Reporte del taller ======");
-    System.out.println("");
-    System.out.println("Total de ordenes: " + ordenes.size());
-    System.out.println("-Pendientes: " + pendiente);
-    System.out.println("-En Reparacion: " + reparacion);
-    System.out.println("-Finalizadas: " + finalizado);
-    System.out.println("-Canceladas: " + cancelado);
-    System.out.println("Ganancia de los trabajos: $" + (int) recTrabajos);
-    System.out.println("Ganancia de los repuestos: $" + (int) totalVentas);
-    System.out.println("Ganancia total: $" + (int) (recTrabajos + totalVentas));
-    System.out.println("");
+    return "====== Reporte del taller ======\n"+
+        ""+
+        "-Total de ordenes: " + ordenes.size() + "\n" +
+        "-Pendientes: " + pendiente + "\n" +
+        "-En Reparacion: " + reparacion + "\n" +
+        "-Finalizadas: " + finalizado + "\n" +
+        "-Canceladas: " + cancelado + "\n" + 
+        "-Ganancia de los trabajos: $" + (int) recTrabajos + "\n" +
+        "-Ganancia de los repuestos: $" + (int) totalVentas + "\n" +
+        "-Ganancia total: $" + (int) (recTrabajos + totalVentas);
     }
-*/    
+    
     // [REQUISITO: Persistencia]
     public void guardar() {
         try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(Archivo))) {
@@ -320,6 +321,8 @@ private void administrarVehiculos(ArrayList<vehiculo> vistaVehiculos) {
         }
     }
     
+    
+ /*
     public void nukeardatos(){
         System.out.println("\n--- LIMPIEZA DE DATOS DEL SISTEMA ---");
     
@@ -342,6 +345,8 @@ private void administrarVehiculos(ArrayList<vehiculo> vistaVehiculos) {
 
     }
     
+  */
+    
     //nuevos getters y seters
     
     public ArrayList<vehiculo> getListaVehiculos() {
@@ -363,7 +368,9 @@ private void administrarVehiculos(ArrayList<vehiculo> vistaVehiculos) {
         return totalVentas;
     }
     
-    
+    public ArrayList<vehiculo> getLista() {
+        return lista; 
+    } 
     
     
     

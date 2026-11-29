@@ -85,7 +85,7 @@ public class MostrarTrabajosFrame extends BaseFrame {
             botonEditar.setText("Cancelar"); 
             botonGuardar.setEnabled(true);
         } else {
-            botonEditar.setText("Habilitar Edicion"); 
+            botonEditar.setText("Editar"); 
             botonGuardar.setEnabled(false);
             CargarTabla();} 
         });

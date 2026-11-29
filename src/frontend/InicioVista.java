@@ -18,10 +18,10 @@ public class InicioVista extends BaseFrame {
         
         //contenedorFilasBotones contiene los 2 FlowLayouts con los botones
         JPanel contenedorFilasBotones = new JPanel(new GridLayout(2, 1, 0, 0));
-        contenedorFilasBotones.setBorder(new EmptyBorder(200, 20, 200, 20)); //solución parche, centra verticalmente las filas de los botones
+        contenedorFilasBotones.setBorder(new EmptyBorder(200, 20, 200, 20)); //solucion parche, centra verticalmente las filas de los botones
         
         //titulo
-        JLabel lblTitulo = new JLabel("Taller Mecánico", SwingConstants.CENTER);
+        JLabel lblTitulo = new JLabel("Taller Mecanico", SwingConstants.CENTER);
         lblTitulo.setBorder(BorderFactory.createEmptyBorder(20, 10, 10, 10));
         add(lblTitulo, BorderLayout.NORTH);
 
@@ -89,9 +89,23 @@ public class InicioVista extends BaseFrame {
             dispose();
             new ConsultasFrame(backend).mostrar();
         });
+        
         btnAdmin.addActionListener(e -> JOptionPane.showMessageDialog(this, "aa"));
-        btnBusqueda.addActionListener(e -> JOptionPane.showMessageDialog(this, "aa"));
-
+        
+        btnBusqueda.addActionListener(e -> {
+            Object[] opciones = {"Buscar Vehiculo por Patente", "Ver Reporte de Ventas", "Cancelar"};
+            int seleccion = JOptionPane.showOptionDialog(this,
+                    "Seleccione una opcion:","Busqueda y Reportes",
+                    JOptionPane.YES_NO_CANCEL_OPTION,JOptionPane.QUESTION_MESSAGE,null,opciones,opciones[0]);
+            if (seleccion == 0) {
+                dispose();
+                new BusquedaVehiculoFrame(backend).mostrar();
+            } else if (seleccion == 1) {
+                dispose();
+                new ReporteVentasFrame(backend).mostrar();
+            }
+        });
+        
         btnSalir.addActionListener(e -> {
             int r = JOptionPane.showConfirmDialog(this, "¿Guardar y Salir?", "Confirmar", JOptionPane.YES_NO_OPTION);
             if (r == JOptionPane.YES_OPTION) {
