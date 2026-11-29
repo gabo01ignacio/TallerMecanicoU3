@@ -142,8 +142,7 @@ public class MostrarTrabajosFrame extends BaseFrame {
                 Object estadoobject = modelotabla.getValueAt(i, 3);
                 orden.setEstado((estadoorden) estadoobject);
                 
-                
-
+               
                 //cambiar el costo total
                 String costoStr = modelotabla.getValueAt(i, 4).toString().replace("$", "").trim();
                 double nuevoCosto = Double.parseDouble(costoStr);
