@@ -37,14 +37,16 @@ public class MostrarTrabajosFrame extends BaseFrame {
 
         //[requisito jtable] columnas y defaultablemodel
         String[] columnas = {
-            "Orden","Vehiculo","Mecanico","Estado","Costo Total"};
+            "Orden","Tipo","Vehiculo","Rut Cliente","Mecanico","Estado","Costo Total"};
         modelotabla = new DefaultTableModel(columnas, 0){
             @Override 
-            public boolean isCellEditable(int row, int column){
-                return esEditable && column !=0;
+            public boolean isCellEditable(int row, int columna){
+                //solo permite editar las columnas 4, 5 y 6
+                return esEditable && columna >=4;
             }
         };
         tablatrabajos = new JTable(modelotabla);
+        tablatrabajos.setAutoCreateRowSorter(true);
         
         //combobox para editar mecanicos
         JComboBox<String> comboboxmecanicos = new JComboBox<>();
@@ -53,14 +55,14 @@ public class MostrarTrabajosFrame extends BaseFrame {
                 comboboxmecanicos.addItem(mecanico.getNombre());
         }
         //tablecolumn establece la tercera columna como la de los mecanicos
-        TableColumn columnaMecanico = tablatrabajos.getColumnModel().getColumn(2);
+        TableColumn columnaMecanico = tablatrabajos.getColumnModel().getColumn(4);
         //conecta al combobox de los mecanicos como el editor de la columna
         columnaMecanico.setCellEditor(new DefaultCellEditor(comboboxmecanicos));
         
         //combobox para editar estados, se conecta directamente con los valores del enum
         JComboBox<estadoorden> comboboxestados = new JComboBox<>(estadoorden.values());
         //se establece la cuarta columna como la de los estados
-        TableColumn columnaEstado = tablatrabajos.getColumnModel().getColumn(3);
+        TableColumn columnaEstado = tablatrabajos.getColumnModel().getColumn(5);
         //conecta al combobox de los estados como el editor de la columna
         columnaEstado.setCellEditor(new DefaultCellEditor(comboboxestados));
         
@@ -114,7 +116,9 @@ public class MostrarTrabajosFrame extends BaseFrame {
         for (ordenesdetrabajo orden : backend.getOrdenes()) {
             modelotabla.addRow(new Object[]{
                 orden.getNumeroorden(),
+                orden.getVehiculo().getTipoMotor(),
                 orden.getVehiculo().getPatente() + " (" + orden.getVehiculo().getMarca() + " " + orden.getVehiculo().getModelo() + ")",
+                orden.getCliente().getRut(),
                 orden.getMecanicoasignado().getNombre(),
                 orden.getEstado(),
                 "$" + (int) orden.getCostoTotal()
@@ -123,13 +127,12 @@ public class MostrarTrabajosFrame extends BaseFrame {
     }
     
     private void guardarCambios() {
-
         try {
             //se recorre la tabla y actualiza cada orden en el backend
             for (int i = 0; i < modelotabla.getRowCount(); i++) {
                 ordenesdetrabajo orden = backend.getOrdenes().get(i);
                 //cambiar mecanico
-                String nombreMecanico = modelotabla.getValueAt(i, 2).toString().trim();
+                String nombreMecanico = modelotabla.getValueAt(i, 4).toString().trim();
                 
                 for (mecanico mecanico : backend.getMecanicos()) {
                     if (mecanico.getNombre().equalsIgnoreCase(nombreMecanico)) {
@@ -139,12 +142,11 @@ public class MostrarTrabajosFrame extends BaseFrame {
                 }
 
                 //cambiar estado (enum)
-                Object estadoobject = modelotabla.getValueAt(i, 3);
+                Object estadoobject = modelotabla.getValueAt(i, 5);
                 orden.setEstado((estadoorden) estadoobject);
-                
                
                 //cambiar el costo total
-                String costoStr = modelotabla.getValueAt(i, 4).toString().replace("$", "").trim();
+                String costoStr = modelotabla.getValueAt(i, 6).toString().replace("$", "").trim();
                 double nuevoCosto = Double.parseDouble(costoStr);
                 orden.setCostoTotal(nuevoCosto);
             }
@@ -157,7 +159,6 @@ public class MostrarTrabajosFrame extends BaseFrame {
             botonEditar.setText("Editar");
             botonGuardar.setEnabled(false);
             CargarTabla();
-
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(this, "Error, verifica los cambios hechos", "Error", JOptionPane.ERROR_MESSAGE);
         }

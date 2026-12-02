@@ -33,9 +33,9 @@ public class InicioVista extends BaseFrame {
         JButton btnIngresar = new JButton("Ingresar Trabajo");
         JButton btnTienda = new JButton("Tienda Repuestos");
         JButton btnConsultas = new JButton("Consultas");
-        JButton btnAdmin = new JButton("Administración");
+        JButton btnAdmin = new JButton("Mostrar/Administrar Trabajadores");
         JButton btnBusqueda = new JButton("Búsqueda y Reportes");
-        JButton btnMostrarTrabajos = new JButton("Mostrar Trabajos");
+        JButton btnMostrarTrabajos = new JButton("Mostrar/Administrar Trabajos");
 
         //tamaño de los botones
         Dimension btnSize = new Dimension(300, 50);
@@ -90,7 +90,10 @@ public class InicioVista extends BaseFrame {
             new ConsultasFrame(backend).mostrar();
         });
         
-        btnAdmin.addActionListener(e -> JOptionPane.showMessageDialog(this, "aa"));
+        btnAdmin.addActionListener(e -> {
+            dispose();
+            new AdministracionFrame(backend).mostrar();
+        });
         
         btnBusqueda.addActionListener(e -> {
             Object[] opciones = {"Buscar Vehiculo por Patente", "Ver Reporte de Ventas", "Cancelar"};
