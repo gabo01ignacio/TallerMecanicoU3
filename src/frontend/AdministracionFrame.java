@@ -42,7 +42,7 @@ public class AdministracionFrame extends BaseFrame {
 
         tablaMecanicos = new JTable(modeloTabla);
         tablaMecanicos.setFont(Estilo.fuente_normal);
-        tablaMecanicos.getTableHeader().setFont(new Font("Helvetica", Font.BOLD, 13));
+        tablaMecanicos.getTableHeader().setFont(Estilo.fuente_normal);
         tablaMecanicos.getTableHeader().setReorderingAllowed(false);
         tablaMecanicos.setRowHeight(25);
         tablaMecanicos.setAutoCreateRowSorter(true);
