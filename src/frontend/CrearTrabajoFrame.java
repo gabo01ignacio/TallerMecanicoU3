@@ -27,11 +27,13 @@ public class CrearTrabajoFrame extends BaseFrame {
     public void mostrar() {
         setLayout(new BorderLayout(10, 10));
         getRootPane().setBorder(BorderFactory.createEmptyBorder(40, 60, 40, 60));
-      
+        
+        //label del titulo
         JLabel lblTitulo = new JLabel("Registrar Vehiculo y Trabajo", SwingConstants.CENTER);
         lblTitulo.setFont(Estilo.fuente_titulo);
         add(lblTitulo, BorderLayout.NORTH);
-
+        
+        
         JPanel panel = new JPanel(new GridLayout(11, 2, 8, 8));
         panel.setBackground(Estilo.color_fondo);
         panel.setBorder(BorderFactory.createEmptyBorder(10, 30, 10, 30));
@@ -86,12 +88,13 @@ public class CrearTrabajoFrame extends BaseFrame {
         panel.add(txtExtra);
         panel.add(new JLabel("Rut Cliente:"));  
         panel.add(txtRut);
+        //labels no utilizadas:
         //panel.add(new JLabel("Nombre Cliente:"));
         //panel.add(txtNombre);
         //panel.add(new JLabel("Telefono:"));     
         //panel.add(txtTelefono);
-        //panel.add(new JLabel("Trabajador:"));   
-        //panel.add(cbMecanico);
+        panel.add(new JLabel("Trabajador:"));   
+        panel.add(cbMecanico);
         //panel.add(new JLabel("Costo Trabajo:"));
         //panel.add(txtCosto);
         txtObservaciones = new JTextField();
@@ -133,7 +136,7 @@ public class CrearTrabajoFrame extends BaseFrame {
         //String telefono = txtTelefono.getText().trim();
 
         if (patente.isEmpty() || marca.isEmpty() || modelo.isEmpty() || rut.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Complete los campos vacíos", "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Complete los campos vacios", "Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
         if (backend.getMecanicos().isEmpty()) {
@@ -168,7 +171,7 @@ public class CrearTrabajoFrame extends BaseFrame {
             telefono = txtNuevoTelefono.getText().trim();
 
             if (nombre.isEmpty()) {
-                JOptionPane.showMessageDialog(this, "Debe ingresar el nombre del cliente.", "Error", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(this, "Debe ingresar el nombre del cliente", "Error", JOptionPane.ERROR_MESSAGE);
                 return;
             }
         }

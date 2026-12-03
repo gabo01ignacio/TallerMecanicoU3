@@ -69,10 +69,14 @@ public class AdministracionFrame extends BaseFrame {
         btnRegistrar.setOpaque(true);
         btnRegistrar.addActionListener(e -> registrarMecanico());
 
+        //se añaden los botones al panel sur
         panelSur.add(btnVolver);
         panelSur.add(btnRegistrar);
+        //se añade el panel sur al sur
         add(panelSur, BorderLayout.SOUTH);
-
+        
+        
+        //se carga la tabla
         cargarTabla();
 
         setLocationRelativeTo(null);

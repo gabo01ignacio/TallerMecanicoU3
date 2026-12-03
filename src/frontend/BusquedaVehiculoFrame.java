@@ -75,7 +75,7 @@ public class BusquedaVehiculoFrame extends BaseFrame {
     private void buscarPatente() {
         String patenteIngresada = txtPatente.getText().trim();
         if (patenteIngresada.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Ingrese una patente para buscar.", "Aviso", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Ingrese una patente para buscar", "Aviso", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
